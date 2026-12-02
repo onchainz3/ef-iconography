@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EF ICONOGRAPHY</title>
+<style>
+  :root{
+    --bg:#0e0e11; --panel:#15151a; --line:#24242b; --cell:#1b1b21;
+    --white:#ffffff; --gray:#6b6b6e; --text:#e8e8ec; --mute:#85858f;
+    --btn:#1d1d24; --btn-h:#25252e; --bd2:#3a3a45; --stage:#0e0e11; --code:#b8b8c2; --hov:#26262e;
+    --inv:#ffffff; --inv-t:#0e0e11; --inv-h:#dcdce0; --on:#ffffff; --dim:#454549;
+  }
+  :root[data-theme="light"]{
+    --bg:#f1f1f4; --panel:#ffffff; --line:#dcdce3; --cell:#ececf0;
+    --white:#121216; --gray:#a9a9b1; --text:#16161a; --mute:#72727c;
+    --btn:#f3f3f6; --btn-h:#e8e8ed; --bd2:#c4c4cd; --stage:#f7f7f9; --code:#3b3b44; --hov:#e0e0e6;
+    --inv:#121216; --inv-t:#ffffff; --inv-h:#35353d; --on:#121216; --dim:#c9c9d1;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--text);
+    font:14px/1.45 ui-monospace,"SF Mono",Menlo,Consolas,monospace;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1040px;margin:0 auto;padding:28px 20px 60px}
+  header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+  h1{font-size:15px;letter-spacing:.08em;text-transform:uppercase;margin:0;font-weight:600}
+  .sub{color:var(--mute);font-size:12px}
+  .main{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px}
+  @media(max-width:760px){.main{grid-template-columns:1fr}}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+  .label{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin:0 0 10px}
+  /* editor */
+  #grid{display:grid;grid-template-columns:repeat(5,1fr);gap:3px;aspect-ratio:1;width:100%;max-width:400px;margin:0 auto;
+    touch-action:none;user-select:none;-webkit-user-select:none;cursor:crosshair}
+  .c{background:var(--cell);border-radius:2px;position:relative}
+  .c.t1{background:var(--gray)} .c.t2{background:var(--white)} .c.t3{background:var(--dim)}
+  .c:not(.t1):not(.t2):not(.t3):hover{background:var(--hov)}
+  .tools{display:flex;gap:8px;margin:16px 0 0;flex-wrap:wrap;align-items:center;justify-content:center}
+  button,.btn{font:inherit;color:var(--text);background:var(--btn);border:1px solid var(--line);border-radius:8px;
+    padding:7px 11px;cursor:pointer;transition:background .1s,border-color .1s}
+  button:hover{background:var(--btn-h);border-color:var(--bd2)}
+  button:active{transform:translateY(1px)}
+  button.on{border-color:var(--on);background:var(--btn-h)}
+  button.primary{background:var(--inv);color:var(--inv-t);border-color:var(--inv);font-weight:600}
+  button.primary:hover{background:var(--inv-h)}
+  .sw{display:inline-flex;align-items:center;gap:7px}
+  .sw i{width:14px;height:14px;border-radius:2px;display:inline-block;border:1px solid #3a3a45}
+  .sw i.w{background:var(--white)} .sw i.g{background:var(--gray)} .sw i.d{background:var(--dim)} .sw i.e{background:var(--cell)}
+  .seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+  .seg button{border:0;border-radius:0;background:transparent}
+  .seg button+button{border-left:1px solid var(--line)}
+  .seg button.on{background:var(--inv);color:var(--inv-t)}
+  [hidden]{display:none !important}
+  .chips{display:flex;gap:6px;flex-wrap:wrap}
+  .chips button{padding:4px 10px;font-size:12px;border-radius:999px}
+  kbd{font:inherit;color:var(--mute);font-size:11px}
+  .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;justify-content:center}
+  .group{margin-top:18px}
+  .group .label{text-align:center;margin-bottom:8px}
+  /* right column */
+  .previews{display:flex;align-items:flex-end;gap:22px;padding:6px 2px 4px;flex-wrap:wrap}
+  .previews figure{margin:0;text-align:center}
+  .previews figcaption{font-size:10px;color:var(--mute);margin-top:6px}
+  .stage{background:var(--stage);border:1px solid var(--line);border-radius:8px;padding:18px;display:flex;gap:26px;align-items:flex-end;flex-wrap:wrap}
+  svg{display:block;shape-rendering:crispEdges}
+  .big{background:var(--stage);border:1px solid var(--line);border-radius:10px;padding:8%;max-width:440px;margin:0 auto;aspect-ratio:1;display:grid;place-items:center}
+  .big svg{width:100%;height:100%}
+  textarea{width:100%;height:92px;background:var(--stage);color:var(--code);border:1px solid var(--line);border-radius:8px;
+    font:11px/1.4 ui-monospace,Menlo,monospace;padding:8px;resize:vertical}
+  .opts{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:10px 0}
+  label.chk{display:inline-flex;gap:6px;align-items:center;cursor:pointer;color:var(--text)}
+  input[type=checkbox]{accent-color:var(--on)}
+  input[type=range]{accent-color:var(--on);width:110px}
+  .msg{height:18px;color:var(--mute);font-size:12px;margin-top:6px}
+  /* gallery */
+  .gal-head{display:flex;justify-content:space-between;align-items:center;margin:28px 0 12px;gap:10px;flex-wrap:wrap}
+  .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px}
+  .tile{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:10px;aspect-ratio:1;
+    display:grid;place-items:center;cursor:pointer;padding:0}
+  .tile:hover{border-color:var(--bd2)}
+  .tile.cur{border-color:var(--on)}
+  .tile svg{width:46%;height:46%}
+  .tile .x{position:absolute;top:3px;right:3px;width:20px;height:20px;padding:0;border-radius:6px;font-size:12px;line-height:1;
+    background:transparent;border:0;color:var(--mute);opacity:0}
+  .tile:hover .x{opacity:1}
+  .tile .x:hover{color:var(--text);background:var(--btn-h)}
+  .empty{color:var(--mute);font-size:12px;grid-column:1/-1;padding:24px;text-align:center;border:1px dashed var(--line);border-radius:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>EF ICONOGRAPHY</h1>
+    <span class="sub">5×5 grid · three tones</span>
+    <button id="themeBtn" title="Switch light / dark theme" aria-label="Switch theme"></button>
+  </header>
+
+  <div class="main">
+    <section class="panel">
+      <p class="label">Selected</p>
+      <div id="big" class="big" aria-label="Selected icon, large preview"></div>
+      <div class="sub" id="pos" style="text-align:center;margin-top:14px"></div>
+    </section>
+
+    <section class="panel">
+      <div class="group" style="margin-top:0">
+        <p class="label" style="text-align:left">Export</p>
+        <div class="opts">
+          <label class="chk"><input type="checkbox" id="oBg"> Background</label>
+          <label class="chk">Size <input type="range" id="oSize" min="1" max="24" value="8"> <span id="oSizeV">40px</span></label>
+        </div>
+        <textarea id="code" readonly spellcheck="false"></textarea>
+        <div class="row" style="justify-content:flex-start">
+          <button id="cSvg" class="primary">Copy SVG</button>
+          <button id="cPng">Copy PNG</button>
+        </div>
+        <div class="msg" id="msg"></div>
+        <div class="sub" id="hint" style="margin-top:6px"></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="gal-head">
+    <div class="row" style="margin:0;align-items:center;justify-content:flex-start">
+      <div class="seg" id="viewSeg" role="group" aria-label="Static or motion">
+        <button data-v="static" class="on">Static</button><button data-v="motion">Motion</button>
+      </div>
+    </div>
+    <div class="chips" id="filt"></div>
+  </div>
+  <div class="gal" id="gal"></div>
+</div>
+
+<script>
+(function(){
+  const THEMES = {
+    dark:{colors:{1:'#6b6b6e',2:'#ffffff',3:'#454549'}, bg:'#0e0e11'},
+    light:{colors:{1:'#a9a9b1',2:'#121216',3:'#c9c9d1'}, bg:'#f1f1f4'}
+  };
+  let COLORS = THEMES.dark.colors, BG = THEMES.dark.bg;
+  const N = 5;
+  // every one-colour icon, followed by its two- and three-colour versions (same order in each)
+  const ALL = [
+    "02220/20002/20202/20002/02220", "00200/00200/22022/00200/00200", "20000/22000/22200/22220/22222", "22222/00200/00200/00200/22222",
+    "00200/00020/22222/00020/00200", "00200/02220/20202/00200/00200", "22000/20000/00000/00002/00022", "22000/22200/02220/00222/00022",
+    "20202/00000/20202/00000/20202", "00002/00020/00200/00020/00002", "20002/02020/00200/00000/00000", "22022/20002/00000/20002/22022",
+    "22200/00020/00200/02000/00222", "22222/02220/00200/02220/22222", "22222/20002/20002/20002/22022", "02020/20002/00200/20002/02020",
+    "02020/22222/02220/22222/02020", "22222/22220/22202/02020/20002", "02020/02020/02220/20002/20002", "20202/00200/02200/00200/20202",
+    "22202/20202/22000/00000/00000", "02022/20022/22220/20022/02022", "22202/20022/02222/20022/22202", "22222/02020/02020/02020/22222",
+    "20002/00000/22222/00000/20002", "22222/20202/00200/20202/22222", "00202/22022/02002/22022/00202", "00200/02020/02220/02020/00200",
+    "20202/00222/22022/02220/02220", "02020/22022/22222/02020/02220", "02220/00000/02020/00000/02220", "02220/22222/02020/22222/02220",
+    "22222/02220/20202/02220/22222", "02002/02220/20020/02220/02002", "02020/20202/22022/02020/22222", "00200/20202/20002/20202/00200",
+    "22222/00000/22222/00000/22222", "20202/22022/02220/22022/20202", "22022/22022/00000/22022/22022", "02220/22022/20202/22222/02020",
+    "22022/20202/22022/20202/22022", "22002/20202/02020/20002/20002", "22222/20002/20202/20002/22222", "02220/22222/02220/22222/02220",
+    "02020/02220/02220/02220/02020", "20000/02220/22020/02220/20000", "20002/02020/22222/02020/20002", "22022/02220/22222/02220/22022",
+    "20202/20002/02020/20002/20202", "02200/22022/20002/22022/00000", "22222/20202/20002/02020/22222", "20002/22022/20002/22022/20002",
+    "20202/00000/02020/22022/22022", "22022/22222/22022/02020/02020", "22200/22200/22222/22222/22222", "02020/22022/00200/22022/02020",
+    "00000/22222/22222/22222/00000", "20202/20202/22222/20202/20202", "22222/22022/20202/22022/22222", "22022/20002/22222/02020/20202",
+    "22200/22200/00022/00022/00000", "22222/22222/22022/20202/02020", "20000/02000/00200/00020/00002", "20002/02020/00200/02020/20002",
+    "02222/02222/02222/02222/20000", "22002/20222/02020/02220/00000", "20202/02222/22022/02020/02220", "22022/20002/00200/20002/22022",
+    "20222/00220/02000/00220/20222", "00000/02220/02220/02220/00000", "22002/02220/20202/02220/22002", "22222/22222/22220/22022/00000",
+    "02220/22022/20022/02220/00000", "22202/20202/22022/20002/20002", "20202/02220/22022/02020/20002", "22002/02202/22222/02202/22002",
+    "22022/02220/02020/02220/22022", "02202/20000/22020/20000/02202", "20002/20202/00200/20002/02220", "22000/22220/02022/22220/22000",
+    "00222/20002/20202/20002/00222", "02220/22022/02220/20202/20202", "00200/22022/20002/22022/00200", "22222/22020/20222/20202/00200",
+    "02022/20020/22220/20020/02022", "02222/22220/22020/20002/20002", "22022/00200/22222/00200/22022", "22222/00000/02220/22222/02220",
+    "00000/22222/02220/20002/22022", "02020/00022/22202/00022/02020", "02222/20222/22020/22022/20002", "20202/02020/20202/20002/22022",
+    "02020/22222/02020/22222/02020", "00200/02220/22222/02020/00000", "02220/22222/00200/22222/02220", "00200/00000/22022/02220/02020",
+    "02220/02220/22222/02220/02220", "22002/20002/00000/20002/20002", "20222/00002/00002/00002/20222", "02220/02020/20202/22222/20002",
+    "22022/20222/02222/02020/02220", "22222/22020/20000/20002/00000", "22002/00220/20222/00220/22002", "22222/00000/22022/20002/00000",
+    "20002/20002/20002/20002/20002", "20022/20022/20020/20022/20022", "22002/22022/00200/22022/20002", "22202/00222/00202/00222/22202",
+    "20202/00200/22222/00000/20002", "02020/22222/02220/02220/20202", "00000/22022/22222/20202/20002", "22222/00020/02220/00020/22222",
+    "02220/02020/02220/02020/20202", "02020/22222/22222/20002/20002", "22020/00202/22222/00202/22020", "00020/02002/22222/02002/00020",
+    "00000/00200/20002/22222/20002", "02020/22222/00200/22222/02020", "02220/22222/02020/00200/00200", "22002/22022/00000/22022/20002",
+    "22222/02220/00000/02220/22222", "20002/20202/20202/00000/02020", "20202/02020/02220/00000/02220", "22222/22022/20002/20002/00200",
+    "02020/00200/20202/20202/02220", "22222/02020/20002/20202/20202", "20202/02220/02220/02220/20202", "02220/02220/20202/02220/02220",
+    "00000/20002/22222/20002/00000", "22002/20202/02220/20002/20002", "20002/22022/20002/22222/20202", "02220/20202/22222/02020/00200",
+    "01210/10001/20202/10001/01210", "00200/00100/21012/00100/00200", "20000/21000/21100/21110/22222", "11211/00200/00200/00200/11211",
+    "00200/00010/22211/00010/00200", "00200/02210/20201/00200/00200", "22000/20000/00000/00001/00011", "21000/12100/01210/00121/00012",
+    "10201/00000/20202/00000/10201", "00002/00010/00200/00010/00002", "20002/01010/00100/00000/00000", "22011/20001/00000/20001/22011",
+    "22100/00020/00100/02000/00122", "22211/02210/00200/02210/22211", "22222/20002/20002/10001/11011", "02010/20001/00200/20001/02010",
+    "01010/12221/02220/12221/01010", "22222/21110/21202/01010/20002", "02020/01010/01110/20002/20002", "10201/00200/02200/00200/10201",
+    "22102/20102/11000/00000/00000", "02011/20011/22210/20011/02011", "22202/20022/02222/10011/11101", "21212/02020/01010/02020/21212",
+    "20002/00000/21212/00000/20002", "22122/20102/00100/20102/22122", "00202/21012/01002/21012/00202", "00100/02020/01110/02020/00100",
+    "20102/00122/11011/02120/02120", "02010/22011/22211/02010/02210", "02220/00000/02020/00000/01110", "01110/12221/02020/12221/01110",
+    "11111/02220/10201/02220/11111", "02002/01110/20010/01110/02002", "02020/20102/21012/01010/22222", "00200/10201/20002/10201/00200",
+    "22122/00000/11111/00000/22122", "20201/22011/02210/22011/20201", "22022/22022/00000/11011/11011", "01210/12021/20202/12121/01010",
+    "22022/20102/21012/20102/22022", "22002/20102/01010/20002/20002", "22122/20002/10101/20002/22122", "01210/12221/02220/12221/01210",
+    "02020/02120/01110/02120/02020", "20000/02210/22010/02210/20000", "20002/02020/22222/01010/10001", "21012/02120/21212/02120/21012",
+    "20102/20002/01010/20002/20102", "02200/21012/20002/21012/00000", "11211/10201/20002/02020/11211", "10001/12021/20002/12021/10001",
+    "20102/00000/01010/22022/22022", "22011/22211/22011/02010/02010", "22200/22200/22222/11111/11111", "01010/12021/00200/12021/01010",
+    "00000/12221/12221/12221/00000", "20202/20102/21212/20102/20202", "22222/21012/20102/21012/22222", "11011/10001/22222/02020/10201",
+    "22100/22100/00011/00022/00000", "22211/22211/22011/20201/02010", "20000/02000/00200/00010/00001", "10001/02020/00200/02020/10001",
+    "01111/02221/02221/02221/10000", "22002/20112/01010/01110/00000", "20202/01112/21012/01010/02220", "22011/20001/00200/20001/22011",
+    "20122/00120/01000/00120/20122", "00000/02210/02210/02210/00000", "22002/02220/20202/01110/11001", "21212/12121/21210/12021/00000",
+    "01110/12021/10021/02220/00000", "11201/10201/22022/10001/10001", "20202/01110/21012/01010/20002", "11001/02201/22222/02201/11001",
+    "22022/02120/01010/02120/22022", "02201/20000/22010/20000/02201", "20002/20202/00200/10001/01110", "21000/12120/01012/12120/21000",
+    "00122/20002/10101/20002/00122", "02220/21012/01210/20102/20202", "00200/21012/20002/21012/00200", "11211/12020/20222/10201/00200",
+    "02022/20020/11110/20020/02022", "02211/22210/22010/20001/20001", "22022/00200/22222/00100/11011", "21212/00000/01210/12121/01210",
+    "00000/12221/02220/10001/11011", "02020/00012/21202/00012/02020", "02222/20112/21010/21012/20002", "10201/02020/20202/10001/11011",
+    "02020/22122/01010/22122/02020", "00200/02210/22211/02010/00000", "02220/22222/00200/11111/01110", "00200/00000/21012/02120/01010",
+    "01110/02220/12221/02220/01110", "22001/20001/00000/20001/20001", "20122/00002/00001/00002/20122", "01210/02020/20202/12221/10001",
+    "22022/20122/01111/02020/02120", "22211/22010/20000/20001/00000", "22002/00220/20222/00110/11001", "21212/00000/21012/10001/00000",
+    "20001/20001/20001/20001/20001", "20022/20022/20020/10011/10011", "22002/21012/00100/21012/20002", "11201/00221/00202/00221/11201",
+    "20201/00200/22211/00000/20001", "02010/22211/02210/02210/20201", "00000/22022/22222/10101/10001", "21212/00020/01210/00020/21212",
+    "01110/02020/02220/02020/10101", "02020/21112/21212/20002/20002", "22020/00102/21112/00102/22020", "00010/02001/22222/02001/00010",
+    "00000/00100/10001/22122/20002", "02010/22211/00200/22211/02010", "01110/12221/02020/00200/00100", "21002/12021/00000/12021/20002",
+    "22222/01110/00000/01110/22222", "10001/10201/20202/00000/01010", "20202/01010/01110/00000/02220", "11211/12021/20002/10001/00200",
+    "02020/00100/10101/20102/02120", "22211/02010/20001/20201/20201", "20202/02220/02220/01110/10101", "01210/02120/20202/02120/01210",
+    "00000/20002/21112/20002/00000", "22002/20102/01110/20002/20002", "20002/21012/20002/21112/20202", "01210/10201/22222/02020/00200",
+    "01230/10003/20203/10003/01230", "00200/00100/21033/00100/00200", "30000/31000/21100/31110/33233", "11233/00200/00200/00200/11233",
+    "00100/00020/13131/00020/00100", "00200/02210/20201/00300/00300", "21000/10000/00000/00003/00032", "33000/32100/01210/00123/00033",
+    "10203/00000/20203/00000/10203", "00003/00010/00200/00010/00003", "30003/01010/00200/00000/00000", "22011/20001/00000/30003/33033",
+    "22100/00030/00100/02000/00133", "22211/02210/00200/03330/33333", "23232/30003/20002/30003/13031", "02010/20001/00200/30003/03030",
+    "01010/12321/03330/12321/01010", "33233/31110/21202/01010/30003", "02020/01010/03330/20002/20002", "10203/00200/02200/00200/10203",
+    "22103/20103/11000/00000/00000", "02011/20011/22210/30033/03033", "23202/30023/03232/30013/13101", "33333/02020/01010/02020/33333",
+    "30003/00000/12221/00000/30003", "33233/30103/00200/30103/33233", "00203/31013/01002/31013/00203", "00100/02030/01130/02030/00100",
+    "20103/00133/11033/02130/02130", "02010/22011/22211/03030/03330", "02220/00000/03030/00000/01110", "03330/32123/01010/32123/03330",
+    "33133/02220/10201/02220/33133", "02002/01310/30030/01310/02002", "03030/30103/21012/01010/33233", "00200/10203/20003/10203/00200",
+    "22133/00000/11133/00000/22133", "20201/22011/02210/33033/30303", "23032/32023/00000/31013/13031", "01210/13031/20202/13331/01010",
+    "33033/30203/12021/30203/33033", "22003/20103/01030/20003/20003", "11233/10003/20203/10003/11233", "01310/12321/03330/12321/01310",
+    "02030/02130/01130/02130/02030", "20000/02210/22010/03330/30000", "20002/02020/23232/01010/10001", "33033/02120/31213/02120/33033",
+    "30103/30003/02020/30003/30103", "03200/31013/20002/31013/00000", "33233/30103/20002/01010/33233", "10001/12021/30003/12021/10001",
+    "20103/00000/01030/22033/22033", "22011/22211/22011/03030/03030", "23200/32300/23232/31313/13131", "01030/12033/00200/12033/01030",
+    "00000/32223/12221/32223/00000", "30203/30103/21212/30103/30203", "33233/31013/20102/31013/33233", "11011/10001/33333/02020/10301",
+    "22100/22100/00033/00033/00000", "22211/22211/22011/30303/03030", "30000/01000/00200/00010/00003", "10003/02030/00200/02030/10003",
+    "03133/02223/02221/02223/30000", "22002/20312/03030/01310/00000", "30203/01113/21012/01010/03230", "22011/20001/00200/30003/33033",
+    "20133/00130/01000/00130/20133", "00000/02210/02210/03330/00000", "23002/02320/20202/01310/13001", "33333/32123/31210/32023/00000",
+    "03130/32023/10021/02220/00000", "33203/30103/21012/30003/30003", "30203/01110/21012/01010/30003", "11003/02203/22233/02203/11003",
+    "22033/02130/01030/02130/22033", "02201/20000/22010/30000/03303", "20002/20302/00300/10001/01310", "33000/32120/01013/32120/33000",
+    "00233/10003/20203/10003/00233", "03230/31013/01210/30103/30203", "00200/31013/20002/31013/00200", "11233/12030/20233/10203/00200",
+    "02033/20030/11130/20030/02033", "02211/22210/22010/30003/30003", "23032/00300/23232/00300/13031", "33333/00000/01210/32123/03330",
+    "00000/12233/02230/10003/11033", "03030/00013/21202/00013/03030", "02322/20312/33030/21012/20002", "10203/02030/20203/10003/11033",
+    "02030/22133/01030/22133/02030", "00200/02310/23231/02010/00000", "03230/32323/00200/31313/03130", "00200/00000/23032/03330/01010",
+    "03130/02220/12221/02220/03130", "22001/20001/00000/30003/30003", "10231/00003/00002/00003/10231", "01310/02020/30303/12321/10001",
+    "22033/20133/01133/02030/02130", "23231/32010/20000/30003/00000", "23002/00320/20232/00310/13001", "33233/00000/21012/30003/00000",
+    "20002/20002/10001/30003/30003", "20022/20012/20010/30033/30033", "22003/21033/00100/21033/20003", "11203/00233/00203/00233/11203",
+    "20102/00300/13131/00000/20002", "02010/22211/02210/03330/30303", "00000/32023/23232/30303/10001", "33333/00020/01210/00020/33333",
+    "03130/02020/02220/02020/30103", "03030/31113/21212/30003/30003", "22030/00103/21133/00103/22030", "00010/02001/22222/03003/00030",
+    "00000/00100/10003/22133/20003", "02010/22211/00200/33333/03030", "03230/32223/02020/00100/00100", "21002/13031/00000/13031/20002",
+    "33133/02220/00000/02220/33133", "20003/20103/20103/00000/02030", "20302/01010/03330/00000/02320", "11233/12033/20003/10003/00200",
+    "02030/00100/10103/20103/02130", "22211/02010/20001/30303/30303", "20202/02320/03230/01310/10101", "03330/02120/30203/02120/03330",
+    "00000/30003/12221/30003/00000", "22003/20103/01230/20003/20003", "30003/31013/20002/31113/30203", "01230/10203/22233/02030/00200"
+  ];
+
+  let grid = new Array(25).fill(0);
+  let lib = [];
+  let curKey = null;
+
+  const $ = id => document.getElementById(id);
+
+  // ---------- helpers ----------
+  const toCode = g => { let s=''; for(let r=0;r<N;r++){ s+=g.slice(r*N,r*N+N).join(''); if(r<N-1)s+='/'; } return s; };
+  const fromCode = s => {
+    const t = String(s).replace(/[^0-3]/g,'');
+    if(t.length!==25) return null;
+    return t.split('').map(Number);
+  };
+  const flat = code => code.replace(/\//g,'');
+
+  let motion = false;
+
+  // ----- pixel motion -----
+  // Random pixel flicker. Each icon has a loop of K steps; at random steps a few of its squares change
+  // for one or two steps, then snap back. A square either knocks out to the background colour or swaps
+  // to another tone of the icon. The schedule (which square, when) is seeded by the icon's SHAPE, so the
+  // 1-, 2- and 3-colour versions of one icon flicker in the same places at the same moments.
+  const K = 20;
+  function mulberry(a){ return function(){ a|=0; a=a+0x6D2B79F5|0; let t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
+  function motionPlan(g){
+    let h=2166136261; for(let i=0;i<25;i++){ h^=(g[i]?49:48); h=Math.imul(h,16777619)>>>0; }
+    const rng=mulberry(h);
+    rng();                                              // (kept so the random schedule stays the same)
+    const stepDur = 1;                                  // one change per second
+    const dur=(K*stepDur).toFixed(2);
+    const px=[]; for(let i=0;i<25;i++) if(g[i]) px.push({i,x:i%N,y:(i/N)|0,t:g[i]});
+    const present=[...new Set(px.map(p=>p.t))], one=present.length===1;
+    const tr=new Map(px.map(p=>[p.i,{o:new Array(K).fill(1), f:new Array(K).fill(p.t), busy:new Array(K).fill(false)}]));
+    const load=new Array(K).fill(0);
+    const events=Math.max(4,Math.round(px.length*1.2));
+    for(let e=0;e<events;e++){
+      const p=px[Math.floor(rng()*px.length)], s=Math.floor(rng()*K), len=rng()<.4?2:1, r1=rng(), r2=rng();
+      const steps=Array.from({length:len},(_,n)=>(s+n)%K), t=tr.get(p.i);
+      if(steps.some(k=>t.busy[k]||load[k]>=3)) continue;
+      steps.forEach(k=>{ t.busy[k]=true; load[k]++; });
+      if(one || r1<.25){ steps.forEach(k=>{ t.o[k]=0; }); }                       // knock out to the background
+      else { const others=present.filter(v=>v!==p.t); const v=others[Math.floor(r2*others.length)]; steps.forEach(k=>{ t.f[k]=v; }); }
+    }
+    return {px,tr,dur};
+  }
+  function motionRects(g){
+    const {px,tr,dur}=motionPlan(g);
+    const kt=Array.from({length:K},(_,k)=>(k/K).toFixed(4)).join(';');
+    return px.map(p=>{
+      const t=tr.get(p.i);
+      let a='';
+      if(t.o.some(v=>v!==1)) a+=`<animate attributeName="opacity" dur="${dur}s" repeatCount="indefinite" calcMode="discrete" keyTimes="${kt}" values="${t.o.join(';')}"/>`;
+      if(t.f.some(v=>v!==p.t)) a+=`<animate attributeName="fill" dur="${dur}s" repeatCount="indefinite" calcMode="discrete" keyTimes="${kt}" values="${t.f.map(v=>COLORS[v]).join(';')}"/>`;
+      const r=`<rect x="${p.x}" y="${p.y}" width="1" height="1" fill="${COLORS[p.t]}"`;
+      return a ? r+'>'+a+'</rect>' : r+'/>';
+    }).join('');
+  }
+
+  function svgFor(g, {size=null, bg=false, motion:m=false}={}){
+    let rects='';
+    if(bg) rects+=`<rect width="5" height="5" fill="${BG}"/>`;
+    if(m) rects+=motionRects(g);
+    else for(let i=0;i<25;i++){
+      if(!g[i]) continue;
+      rects+=`<rect x="${i%N}" y="${(i/N)|0}" width="1" height="1" fill="${COLORS[g[i]]}"/>`;
+    }
+    const wh = size ? ` width="${size}" height="${size}"` : '';
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 5 5"${wh} shape-rendering="crispEdges">${rects}</svg>`;
+  }
+
+  let order=[];                       // codes currently shown in the gallery, in order
+  function setGrid(g){ grid=g.slice(); render(); }
+  function step(d){
+    if(!order.length) return;
+    let k=order.indexOf(toCode(grid)); k = k<0 ? (d>0?0:order.length-1) : (k+d+order.length)%order.length;
+    setGrid(fromCode(order[k]));
+    const t=document.querySelector('.tile.cur'); if(t&&t.scrollIntoView) t.scrollIntoView({block:'nearest',inline:'nearest'});
+  }
+
+  // ---------- render ----------
+  function render(){
+    $('big').innerHTML=svgFor(grid,{motion});
+    const k=order.indexOf(toCode(grid));
+    $('pos').textContent = k<0 ? '—' : (k+1)+' / '+order.length;
+    renderCode();
+    markCurrent();
+  }
+
+  function exportSvg(){
+    const size = +$('oSize').value*5;
+    $('oSizeV').textContent = size+'px';
+    return svgFor(grid,{size, bg:$('oBg').checked, motion});
+  }
+  function renderCode(){ $('code').value = exportSvg(); }
+  $('oBg').onchange=renderCode;
+  $('oSize').oninput=renderCode;
+
+  // ---------- clipboard ----------
+  let msgT;
+  function say(t){ $('msg').textContent=t; clearTimeout(msgT); msgT=setTimeout(()=>$('msg').textContent='',2600); }
+  async function copyText(text, ok){
+    try{ await navigator.clipboard.writeText(text); say(ok); }
+    catch(e){
+      try{ $('code').value=text; $('code').select(); document.execCommand('copy'); say(ok); }
+      catch(_){ $('code').value=text; $('code').select(); say('Clipboard blocked — text selected, press Ctrl/Cmd+C'); }
+    }
+  }
+  $('cSvg').onclick=()=>copyText(exportSvg(),'SVG copied');
+  $('cPng').onclick=async ()=>{
+    try{
+      const scale=Math.max(1,+$('oSize').value)*5, cv=document.createElement('canvas');
+      cv.width=cv.height=scale; const ctx=cv.getContext('2d'); ctx.imageSmoothingEnabled=false;
+      if($('oBg').checked){ ctx.fillStyle=BG; ctx.fillRect(0,0,scale,scale); }
+      const px=scale/N;
+      for(let i=0;i<25;i++) if(grid[i]){ ctx.fillStyle=COLORS[grid[i]]; ctx.fillRect((i%N)*px,((i/N)|0)*px,px,px); }
+      const blob=await new Promise(r=>cv.toBlob(r,'image/png'));
+      await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);
+      say('PNG copied');
+    }catch(e){ say('Image copy blocked here — use Copy SVG instead'); }
+  };
+  // ---------- library ----------
+  function persist(){ try{ localStorage.setItem('pixelicons.v4',JSON.stringify(lib)); }catch(e){} }
+  function loadLib(){
+    try{ const s=localStorage.getItem('pixelicons.v4'); if(s){ const a=JSON.parse(s); if(Array.isArray(a)) return a.filter(c=>typeof c==='string'&&fromCode(c)); } }catch(e){}
+    return ALL.slice();
+  }
+  let filter='1';
+  const colourCount = code => new Set(flat(code).replace(/0/g,'').split('')).size;
+  function renderFilter(){
+    const el=$('filt'); el.innerHTML='';
+    [['1','1 colour'],['2','2 colours'],['3','3 colours']].forEach(([k,l])=>{
+      const b=document.createElement('button'); b.textContent=l; b.className=filter===k?'on':'';
+      b.onclick=()=>{ filter=k; renderFilter(); renderLib(); };
+      el.appendChild(b);
+    });
+  }
+  function renderLib(){
+    const el=$('gal');
+    const shown=lib.map((c,i)=>[c,i]).filter(([c])=>filter==='all'||colourCount(c)===+filter);
+    order=shown.map(([c])=>c);
+    if(lib.length && !shown.length){ el.innerHTML='<div class="empty">No icons with that many colours yet.</div>'; return; }
+    if(!lib.length){ el.innerHTML='<div class="empty">No icons yet — use “Add full collection” or import a grid code.</div>'; return; }
+    el.innerHTML='';
+    shown.forEach(([code,idx])=>{
+      const t=document.createElement('div'); t.className='tile'; t.dataset.code=code; t.tabIndex=0;
+      t.innerHTML=svgFor(fromCode(code),{motion});
+      t.onclick=()=>{ setGrid(fromCode(code)); };
+      t.onkeydown=e=>{ if(e.key==='Enter') setGrid(fromCode(code)); };
+      el.appendChild(t);
+    });
+    markCurrent();
+  }
+  function markCurrent(){
+    const c=toCode(grid);
+    document.querySelectorAll('.tile').forEach(t=>t.classList.toggle('cur',t.dataset.code===c));
+  }
+  // ---------- keys ----------
+  document.addEventListener('keydown',e=>{
+    if(e.target.tagName==='TEXTAREA' && !e.target.readOnly) return;
+    if(e.ctrlKey||e.metaKey||e.altKey) return;
+    if(e.key==='ArrowRight'||e.key==='ArrowDown'){ e.preventDefault(); step(1); }
+    else if(e.key==='ArrowLeft'||e.key==='ArrowUp'){ e.preventDefault(); step(-1); }
+  });
+
+  // ---------- static / motion ----------
+  function setView(v,save){
+    motion = v==='motion';
+    document.querySelectorAll('#viewSeg button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
+    $('cPng').textContent = motion ? 'Copy PNG (still)' : 'Copy PNG';
+    $('cSvg').textContent = motion ? 'Copy animated SVG' : 'Copy SVG';
+    $('hint').textContent = motion ? 'Animated SVG plays in browsers, <img> tags, Webflow, Framer and most web tools. Figma and some design apps only import its first frame.' : '';
+    if(save){ try{ localStorage.setItem('pixelicons.view',v); }catch(e){} }
+    render(); renderLib();
+  }
+  document.querySelectorAll('#viewSeg button').forEach(b=>{ b.onclick=()=>setView(b.dataset.v,true); });
+
+  // ---------- theme ----------
+  let theme='dark';
+  function applyTheme(t,save){
+    theme=t; COLORS=THEMES[t].colors; BG=THEMES[t].bg;
+    document.documentElement.dataset.theme=t;
+    $('themeBtn').textContent = t==='dark' ? '☀ Light' : '☾ Dark';
+    if(save){ try{ localStorage.setItem('pixelicons.theme',t); }catch(e){} }
+    if(typeof lib!=='undefined' && lib.length>=0){ render(); renderLib(); }
+  }
+  $('themeBtn').onclick=()=>applyTheme(theme==='dark'?'light':'dark',true);
+  let initial='dark';
+  try{
+    const sv=localStorage.getItem('pixelicons.theme');
+    if(sv==='light'||sv==='dark') initial=sv;
+    else if(window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches) initial='light';
+  }catch(e){}
+
+  // ---------- init ----------
+  lib=loadLib();
+  applyTheme(initial,false);
+  renderFilter(); renderLib();
+  try{ if(localStorage.getItem('pixelicons.view')==='motion') setView('motion',false); }catch(e){}
+  setGrid(fromCode(order[0]||ALL[0]));
+})();
+</script>
+</body>
+</html>
