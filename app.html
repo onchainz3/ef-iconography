@@ -102,8 +102,8 @@
       <h1>EF ICONOGRAPHY</h1>
       <a id="clusterBadge" class="sub" href="index.html" hidden></a>
     </div>
-    <div class="seg" id="gridSeg" role="group" aria-label="Icon set" title="Abstract: the 132-shape geometric set at 5×5, in 1/2/3-colour variants. Abstract v2: the same set redrawn on the UI library's 11×11 grid. UI: the Basic actions section of the Tiny Pixel Icons library, at 11×11. UI v2: the full Tiny Pixel Icons library redrawn on a 5×5 grid, matching Abstract's size.">
-      <button data-lib="abstract" class="on">Abstract</button><button data-lib="abstract2">Abstract v2</button><button data-lib="ui">UI</button><button data-lib="ui2">UI v2</button>
+    <div class="seg" id="gridSeg" role="group" aria-label="Icon set" title="Abstract1: the 132-shape geometric set at 5×5, in 1/2/3-colour variants. Abstract2: the same set redrawn on the UI library's 11×11 grid. UI v2: the full Tiny Pixel Icons library redrawn on a 5×5 grid, matching Abstract's size. UI2: the Basic actions section of the Tiny Pixel Icons library, at 11×11.">
+      <button data-lib="abstract" class="on">Abstract1</button><button data-lib="abstract2">Abstract2</button><button data-lib="ui2">UI v2</button><button data-lib="ui">UI2</button>
     </div>
     <button id="themeBtn" title="Switch light / dark theme" aria-label="Switch theme"></button>
   </header>
@@ -197,9 +197,11 @@
     };
     const toCss = o => Object.entries(o).map(([k,v])=>`${k}:${v}`).join(';');
     document.getElementById('clusterTheme').textContent = `:root[data-theme="dark"]{${toCss(darkVars)}} :root[data-theme="light"]{${toCss(lightVars)}}`;
+  }
+  {
     const badge = document.getElementById('clusterBadge');
     badge.hidden = false;
-    badge.textContent = c.name + ' · switch';
+    badge.textContent = activeCluster ? (CLUSTERS[activeCluster].name + ' · switch') : 'Clusters';
   }
   let COLORS = toneColors(THEMES.dark.tone), BG = THEMES.dark.bg;
   let N = 5;
