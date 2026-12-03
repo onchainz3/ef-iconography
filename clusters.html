@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EF ICONOGRAPHY — Clusters</title>
+<style>
+  :root{
+    --bg:#0e0e11; --panel:#15151a; --line:#24242b; --cell:#1b1b21;
+    --text:#e8e8ec; --mute:#85858f; --btn:#1d1d24; --btn-h:#25252e; --bd2:#3a3a45;
+  }
+  :root[data-theme="light"]{
+    --bg:#f1f1f4; --panel:#ffffff; --line:#dcdce3; --cell:#ececf0;
+    --text:#16161a; --mute:#72727c; --btn:#f3f3f6; --btn-h:#e8e8ed; --bd2:#c4c4cd;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--text);
+    font:14px/1.45 ui-monospace,"SF Mono",Menlo,Consolas,monospace;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1040px;margin:0 auto;padding:28px 20px 70px}
+  header{display:flex;align-items:center;justify-content:space-between;margin-bottom:54px}
+  h1{font-size:15px;letter-spacing:.08em;text-transform:uppercase;margin:0;font-weight:600}
+  button{font:inherit;color:var(--text);background:var(--btn);border:1px solid var(--line);border-radius:8px;
+    padding:7px 11px;cursor:pointer;transition:background .1s,border-color .1s}
+  button:hover{background:var(--btn-h);border-color:var(--bd2)}
+  .hero{margin:0 0 50px}
+  .hero .label{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin:0 0 14px}
+  .hero h2{font-size:clamp(28px,4.4vw,46px);line-height:1.08;letter-spacing:-.02em;margin:0 0 14px;font-weight:600;max-width:18ch}
+  .hero p{color:var(--mute);max-width:52ch;margin:0;font-size:13px;line-height:1.6}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+  .card{display:block;text-decoration:none;color:inherit;background:var(--panel);border:1px solid var(--line);
+    border-radius:14px;padding:22px;transition:border-color .15s,transform .15s;position:relative;overflow:hidden}
+  .card:hover{border-color:var(--swatch-b,var(--bd2));transform:translateY(-2px)}
+  .swatch{width:30px;height:30px;border-radius:8px;margin-bottom:18px;
+    background:linear-gradient(135deg,var(--swatch-a) 50%,var(--swatch-b) 50%)}
+  .card h3{font-size:14px;margin:0 0 8px;letter-spacing:.01em}
+  .card p{font-size:12px;color:var(--mute);line-height:1.55;margin:0 0 16px;min-height:52px}
+  .card .go{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);
+    display:flex;align-items:center;gap:6px}
+  .card:hover .go{color:inherit}
+  .card.base .swatch{background:linear-gradient(135deg,#9E69AC 50%,#0DAFD2 50%)}
+  footer{margin-top:60px;color:var(--mute);font-size:11px;text-align:center}
+  footer a{color:inherit}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>EF ICONOGRAPHY</h1>
+    <button id="themeBtn" title="Switch light / dark theme" aria-label="Switch theme"></button>
+  </header>
+
+  <div class="hero">
+    <p class="label">Cluster teams</p>
+    <h2>Pick a cluster to brand the icon library</h2>
+    <p>Same 740+ icons, same export workflow — each cluster retints the chrome and the icon tone
+      itself to match its own colours from the EF brand system.</p>
+  </div>
+
+  <div class="grid">
+    <a class="card base" href="index.html">
+      <div class="swatch"></div>
+      <h3>Ethereum Foundation</h3>
+      <p>The default, neutral black-and-white library — no cluster colour applied.</p>
+      <div class="go">Open →</div>
+    </a>
+    <a class="card" style="--swatch-a:#313A88;--swatch-b:#D6F24A" href="index.html?cluster=protocol">
+      <div class="swatch"></div>
+      <h3>Protocol</h3>
+      <p>Blue and lime. Ordered pixels that advance in one direction, like blocks in a chain.</p>
+      <div class="go">Open →</div>
+    </a>
+    <a class="card" style="--swatch-a:#4A1B52;--swatch-b:#7DF2E4" href="index.html?cluster=access-layer">
+      <div class="swatch"></div>
+      <h3>Access Layer</h3>
+      <p>Purple and neon blue. Ordered pixels fading in from the edge, like the interfaces between users and the protocol.</p>
+      <div class="go">Open →</div>
+    </a>
+    <a class="card" style="--swatch-a:#1E5A3C;--swatch-b:#F2D64B" href="index.html?cluster=public-sector">
+      <div class="swatch"></div>
+      <h3>Public Sector</h3>
+      <p>Green and yellow. Ordered pixels fading in from the edge.</p>
+      <div class="go">Open →</div>
+    </a>
+  </div>
+
+  <footer>Colour tokens from <a href="https://onchainz3.github.io/ef-clusters/" target="_blank" rel="noopener">the EF cluster brand system</a></footer>
+</div>
+
+<script>
+(function(){
+  const $ = id => document.getElementById(id);
+  let theme='dark';
+  function applyTheme(t,save){
+    theme=t;
+    document.documentElement.dataset.theme=t;
+    $('themeBtn').textContent = t==='dark' ? '☀ Light' : '☾ Dark';
+    if(save){ try{ localStorage.setItem('pixelicons.theme',t); }catch(e){} }
+  }
+  $('themeBtn').onclick=()=>applyTheme(theme==='dark'?'light':'dark',true);
+  let initial='dark';
+  try{
+    const sv=localStorage.getItem('pixelicons.theme');
+    if(sv==='light'||sv==='dark') initial=sv;
+    else if(window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches) initial='light';
+  }catch(e){}
+  applyTheme(initial,false);
+})();
+</script>
+</body>
+</html>

@@ -22,7 +22,9 @@
     font:14px/1.45 ui-monospace,"SF Mono",Menlo,Consolas,monospace;-webkit-font-smoothing:antialiased}
   .wrap{max-width:1040px;margin:0 auto;padding:28px 20px 60px}
   header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;margin-bottom:22px}
-  header h1{justify-self:start}
+  header .titlewrap{justify-self:start;display:flex;align-items:baseline;gap:10px}
+  #clusterBadge{color:var(--mute);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:2px 9px;font-size:11px;letter-spacing:.04em;text-transform:uppercase}
+  #clusterBadge:hover{color:var(--text);border-color:var(--bd2)}
   header #gridSeg{justify-self:center}
   header #themeBtn{justify-self:end}
   h1{font-size:15px;letter-spacing:.08em;text-transform:uppercase;margin:0;font-weight:600}
@@ -91,11 +93,15 @@
   .tile .x:hover{color:var(--text);background:var(--btn-h)}
   .empty{color:var(--mute);font-size:12px;grid-column:1/-1;padding:24px;text-align:center;border:1px dashed var(--line);border-radius:10px}
 </style>
+<style id="clusterTheme"></style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <h1>EF ICONOGRAPHY</h1>
+    <div class="titlewrap">
+      <h1>EF ICONOGRAPHY</h1>
+      <a id="clusterBadge" class="sub" href="clusters.html" hidden></a>
+    </div>
     <div class="seg" id="gridSeg" role="group" aria-label="Icon set" title="Abstract: the 132-shape geometric set at 5×5, in 1/2/3-colour variants. Abstract v2: the same set redrawn on the UI library's 11×11 grid. UI: the Basic actions section of the Tiny Pixel Icons library, at 11×11. UI v2: the full Tiny Pixel Icons library redrawn on a 5×5 grid, matching Abstract's size.">
       <button data-lib="abstract" class="on">Abstract</button><button data-lib="abstract2">Abstract v2</button><button data-lib="ui">UI</button><button data-lib="ui2">UI v2</button>
     </div>
@@ -151,6 +157,50 @@
   };
   const OPACITY = {1:.35, 2:1, 3:.2};
   const toneColors = tone => ({1:`rgba(${tone},${OPACITY[1]})`, 2:`rgba(${tone},${OPACITY[2]})`, 3:`rgba(${tone},${OPACITY[3]})`});
+
+  // ---------- cluster branding ----------
+  // Colour tokens taken from the EF cluster brand system (onchainz3.github.io/ef-clusters).
+  // Picking a cluster on clusters.html links here as ?cluster=<id>; it retints the chrome
+  // (backgrounds, borders, buttons, active states) and swaps the icon tone itself — accent on
+  // the dark theme, primary on the light theme, the same fg/bg pairing the brand site uses.
+  const CLUSTERS = {
+    protocol:{ name:'Protocol', dark:'#1B2160', light:'#ECEEF6', primary:'#313A88', accent:'#D6F24A',
+      summary:'Blue and lime. Ordered pixels that advance in one direction, like blocks in a chain.' },
+    'access-layer':{ name:'Access Layer', dark:'#2A0F2B', light:'#F2F1EE', primary:'#4A1B52', accent:'#7DF2E4',
+      summary:'Purple and neon blue. Ordered pixels fading in from the edge, like the interfaces between users and the protocol.' },
+    'public-sector':{ name:'Public Sector', dark:'#0F2A1E', light:'#EEEEE6', primary:'#1E5A3C', accent:'#F2D64B',
+      summary:'Green and yellow. Ordered pixels fading in from the edge.' }
+  };
+  const rgbOf = hex => [1,3,5].map(i => parseInt(hex.slice(i,i+2),16));
+  const mix = (a,b,t) => '#'+rgbOf(a).map((v,i)=>Math.round(v+(rgbOf(b)[i]-v)*t).toString(16).padStart(2,'0')).join('');
+  const params = new URLSearchParams(location.search);
+  const activeCluster = CLUSTERS[params.get('cluster')] ? params.get('cluster') : null;
+  if(activeCluster){
+    const c = CLUSTERS[activeCluster];
+    THEMES.dark.tone = rgbOf(c.accent).join(',');
+    THEMES.dark.bg = c.dark;
+    THEMES.light.tone = rgbOf(c.primary).join(',');
+    THEMES.light.bg = c.light;
+    const darkVars = {
+      '--bg':c.dark, '--panel':mix(c.dark,'#ffffff',.06), '--line':mix(c.dark,'#ffffff',.14),
+      '--cell':mix(c.dark,'#ffffff',.09), '--btn':mix(c.dark,'#ffffff',.07), '--btn-h':mix(c.dark,'#ffffff',.12),
+      '--bd2':mix(c.dark,'#ffffff',.22), '--stage':c.dark, '--code':mix(c.dark,'#ffffff',.65),
+      '--hov':mix(c.dark,'#ffffff',.16), '--mute':mix(c.dark,'#ffffff',.45),
+      '--inv':c.accent, '--inv-t':c.dark, '--inv-h':mix(c.accent,'#ffffff',.15), '--on':c.accent
+    };
+    const lightVars = {
+      '--bg':c.light, '--panel':'#ffffff', '--line':mix(c.light,'#000000',.10),
+      '--cell':mix(c.light,'#000000',.05), '--btn':mix(c.light,'#000000',.02), '--btn-h':mix(c.light,'#000000',.06),
+      '--bd2':mix(c.light,'#000000',.18), '--stage':mix(c.light,'#000000',.03), '--code':mix(c.light,'#000000',.70),
+      '--hov':mix(c.light,'#000000',.08), '--mute':mix(c.light,'#000000',.45),
+      '--inv':c.primary, '--inv-t':'#ffffff', '--inv-h':mix(c.primary,'#000000',.15), '--on':c.primary
+    };
+    const toCss = o => Object.entries(o).map(([k,v])=>`${k}:${v}`).join(';');
+    document.getElementById('clusterTheme').textContent = `:root[data-theme="dark"]{${toCss(darkVars)}} :root[data-theme="light"]{${toCss(lightVars)}}`;
+    const badge = document.getElementById('clusterBadge');
+    badge.hidden = false;
+    badge.textContent = c.name + ' · switch';
+  }
   let COLORS = toneColors(THEMES.dark.tone), BG = THEMES.dark.bg;
   let N = 5;
   let curLib = 'abstract'; // 'abstract' | 'abstract2' | 'ui' — N (grid size) is derived from this
