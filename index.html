@@ -132,11 +132,18 @@
 
 <script>
 (function(){
+  // Tones are the same base colour (white on dark, near-black on light) at
+  // three opacity steps rather than three distinct greys — so a shape reads
+  // as "layers of one tint" instead of separately-tuned solid colours, and
+  // the faint/mid tones are genuinely transparent (not just a lighter solid)
+  // when exported over anything other than this exact background.
   const THEMES = {
-    dark:{colors:{1:'#6b6b6e',2:'#ffffff',3:'#454549'}, bg:'#0e0e11'},
-    light:{colors:{1:'#a9a9b1',2:'#121216',3:'#c9c9d1'}, bg:'#f1f1f4'}
+    dark:{tone:'255,255,255', bg:'#0e0e11'},
+    light:{tone:'18,18,22', bg:'#f1f1f4'}
   };
-  let COLORS = THEMES.dark.colors, BG = THEMES.dark.bg;
+  const OPACITY = {1:.35, 2:1, 3:.2};
+  const toneColors = tone => ({1:`rgba(${tone},${OPACITY[1]})`, 2:`rgba(${tone},${OPACITY[2]})`, 3:`rgba(${tone},${OPACITY[3]})`});
+  let COLORS = toneColors(THEMES.dark.tone), BG = THEMES.dark.bg;
   const N = 5;
   // every one-colour icon, followed by its two- and three-colour versions (same order in each)
   const ALL = [
@@ -420,7 +427,7 @@
   // ---------- theme ----------
   let theme='dark';
   function applyTheme(t,save){
-    theme=t; COLORS=THEMES[t].colors; BG=THEMES[t].bg;
+    theme=t; COLORS=toneColors(THEMES[t].tone); BG=THEMES[t].bg;
     document.documentElement.dataset.theme=t;
     $('themeBtn').textContent = t==='dark' ? '☀ Light' : '☾ Dark';
     if(save){ try{ localStorage.setItem('pixelicons.theme',t); }catch(e){} }
